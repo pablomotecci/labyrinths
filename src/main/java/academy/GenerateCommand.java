@@ -43,7 +43,7 @@ public class GenerateCommand implements Runnable {
 
         try {
             if (outputFile != null) {
-                try (var fileWriter = new java.io.FileWriter(outputFile)) {
+                try (var fileWriter = java.nio.file.Files.newBufferedWriter(outputFile.toPath())) {
                     renderer.render(maze, fileWriter);
                     System.out.println("Лабиринт сохранен в файл: " + outputFile.getAbsolutePath());
                 }

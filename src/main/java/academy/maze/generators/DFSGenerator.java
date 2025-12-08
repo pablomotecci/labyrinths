@@ -4,10 +4,11 @@ import academy.maze.Generator;
 import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 import java.util.Random;
-import java.util.Stack;
 
 public class DFSGenerator implements Generator {
     @Override
@@ -27,11 +28,11 @@ public class DFSGenerator implements Generator {
         int startY = 2 * rand.nextInt((height - 1) / 2) + 1;
         Point startPoint = new Point(startX, startY);
         cells[startPoint.y()][startPoint.x()] = CellType.PATH;
-        Stack<Point> stack = new Stack<>();
-        stack.push(startPoint);
+        Deque<Point> deque = new ArrayDeque<>();
+        deque.push(startPoint);
 
-        while (!stack.isEmpty()) {
-            Point current = stack.peek();
+        while (!deque.isEmpty()) {
+            Point current = deque.peek();
             List<Point> neighbors = new ArrayList<>();
 
             int nextX = current.x();
@@ -69,9 +70,9 @@ public class DFSGenerator implements Generator {
                 cells[wallY][wallX] = CellType.PATH;
                 cells[next.y()][next.x()] = CellType.PATH;
 
-                stack.push(next);
+                deque.push(next);
             } else {
-                stack.pop();
+                deque.pop();
             }
         }
 
