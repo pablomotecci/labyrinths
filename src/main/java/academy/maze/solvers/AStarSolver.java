@@ -5,7 +5,6 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-
 import java.util.*;
 
 public class AStarSolver implements Solver {
@@ -15,7 +14,6 @@ public class AStarSolver implements Solver {
         if (!isValid(maze, start) || !isValid(maze, end)) {
             return new Path(new Point[0]);
         }
-
 
         PriorityQueue<Node> pq = new PriorityQueue<>(Comparator.comparingInt(n -> n.fScore));
 
@@ -48,14 +46,11 @@ public class AStarSolver implements Solver {
         return new Path(new Point[0]);
     }
 
-
     private int heuristic(Point a, Point b) {
         return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
     }
 
-    private record Node(Point point, int fScore) {
-    }
-
+    private record Node(Point point, int fScore) {}
 
     private Path reconstructPath(Map<Point, Point> cameFrom, Point current) {
         List<Point> path = new ArrayList<>();
@@ -81,6 +76,10 @@ public class AStarSolver implements Solver {
 
     private boolean isValid(Maze maze, Point p) {
         CellType[][] grid = maze.cells();
-        return p.y() >= 0 && p.y() < grid.length && p.x() >= 0 && p.x() < grid[0].length && grid[p.y()][p.x()] != CellType.WALL;
+        return p.y() >= 0
+                && p.y() < grid.length
+                && p.x() >= 0
+                && p.x() < grid[0].length
+                && grid[p.y()][p.x()] != CellType.WALL;
     }
 }

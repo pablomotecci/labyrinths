@@ -43,4 +43,3 @@ public class MazeTest {
         Assertions.assertNotNull(path);
     }
 }
-

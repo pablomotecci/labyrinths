@@ -1,19 +1,15 @@
 package academy.maze;
 
-import academy.maze.solvers.AStarSolver;
-import academy.maze.solvers.DijkstraSolver;
-import academy.maze.MazeParser;
-import academy.maze.MazeRenderer;
-import academy.maze.Solver;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
-
+import academy.maze.solvers.AStarSolver;
+import academy.maze.solvers.DijkstraSolver;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.StringWriter;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
 @Command(name = "solve", description = "Решает лабиринт из файла, используя алгоритм Дейкстры или A*")
 public class SolveCommand implements Runnable {
@@ -93,7 +89,8 @@ public class SolveCommand implements Runnable {
             int y = Integer.parseInt(parts[1].trim());
             return new Point(x, y);
         } catch (Exception e) {
-            throw new IllegalArgumentException("Неверный формат координат '" + param + "'. Ожидается формат x,y (например: 1,1)");
+            throw new IllegalArgumentException(
+                    "Неверный формат координат '" + param + "'. Ожидается формат x,y (например: 1,1)");
         }
     }
 }

@@ -5,14 +5,10 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
 @Command(
-    name = "maze-app",
-    description = "Утилита для генерации и решения лабиринтов",
-    mixinStandardHelpOptions = true,
-    subcommands = {
-        GenerateCommand.class,
-        SolveCommand.class
-    }
-)
+        name = "maze-app",
+        description = "Утилита для генерации и решения лабиринтов",
+        mixinStandardHelpOptions = true,
+        subcommands = {GenerateCommand.class, SolveCommand.class})
 public class Application implements Runnable {
 
     @Override

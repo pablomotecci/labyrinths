@@ -1,10 +1,10 @@
 package academy;
 
-import academy.maze.generators.DFSGenerator;
 import academy.maze.Generator;
 import academy.maze.MazeRenderer;
-import academy.maze.generators.PrimGenerator;
 import academy.maze.dto.Maze;
+import academy.maze.generators.DFSGenerator;
+import academy.maze.generators.PrimGenerator;
 import java.io.File;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -30,10 +30,10 @@ public class GenerateCommand implements Runnable {
         if ("prim".equalsIgnoreCase(algorithm)) {
             generator = new PrimGenerator();
             System.out.println("Используется алгоритм Прима...");
-        } else if("dfs".equalsIgnoreCase(algorithm)) {
+        } else if ("dfs".equalsIgnoreCase(algorithm)) {
             generator = new DFSGenerator();
             System.out.println("Используется алгоритм DFS...");
-        } else{
+        } else {
             System.err.println("Неизвестный алгоритм: " + algorithm + ". Использую DFS.");
             generator = new DFSGenerator();
         }

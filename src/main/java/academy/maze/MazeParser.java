@@ -38,7 +38,6 @@ public class MazeParser {
             }
         }
 
-
         return new Maze(grid);
     }
 }

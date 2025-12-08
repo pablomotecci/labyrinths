@@ -23,7 +23,6 @@ public class MazeRenderer {
         int height = grid.length;
         int width = grid[0].length;
 
-
         Set<Point> pathPoints = new HashSet<>();
         Point start = null;
         Point end = null;

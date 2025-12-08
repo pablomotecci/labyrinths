@@ -5,7 +5,6 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-
 import java.util.*;
 
 public class DijkstraSolver implements Solver {
@@ -20,9 +19,7 @@ public class DijkstraSolver implements Solver {
 
         Map<Point, Integer> dist = new HashMap<>();
 
-
         Map<Point, Point> cameFrom = new HashMap<>();
-
 
         pq.add(new Node(start, 0));
         dist.put(start, 0);
@@ -32,11 +29,9 @@ public class DijkstraSolver implements Solver {
             Node current = pq.poll();
             Point p = current.point;
 
-
             if (p.equals(end)) {
                 return reconstructPath(cameFrom, end);
             }
-
 
             if (current.cost > dist.getOrDefault(p, Integer.MAX_VALUE)) {
                 continue;
@@ -56,9 +51,7 @@ public class DijkstraSolver implements Solver {
         return new Path(new Point[0]);
     }
 
-
-    private record Node(Point point, int cost) {
-    }
+    private record Node(Point point, int cost) {}
 
     private Path reconstructPath(Map<Point, Point> cameFrom, Point current) {
         List<Point> path = new ArrayList<>();
@@ -85,6 +78,10 @@ public class DijkstraSolver implements Solver {
 
     private boolean isValid(Maze maze, Point p) {
         CellType[][] cells = maze.cells();
-        return p.y() >= 0 && p.y() < cells.length && p.x() >= 0 && p.x() < cells[0].length && cells[p.y()][p.x()] != CellType.WALL;
+        return p.y() >= 0
+                && p.y() < cells.length
+                && p.x() >= 0
+                && p.x() < cells[0].length
+                && cells[p.y()][p.x()] != CellType.WALL;
     }
 }
