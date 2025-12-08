@@ -22,8 +22,6 @@ public class PrimGenerator implements Generator {
             }
         }
 
-
-
         int startX = 2 * ThreadLocalRandom.current().nextInt((width - 1) / 2) + 1;
         int startY = 2 * ThreadLocalRandom.current().nextInt((height - 1) / 2) + 1;
         cells[startY][startX] = CellType.PATH;
