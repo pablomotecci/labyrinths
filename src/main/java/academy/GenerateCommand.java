@@ -1,0 +1,60 @@
+package academy;
+
+import academy.maze.generators.DFSGenerator;
+import academy.maze.Generator;
+import academy.maze.MazeRenderer;
+import academy.maze.generators.PrimGenerator;
+import academy.maze.dto.Maze;
+import java.io.File;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+
+@Command(name = "generate", description = "Генерирует новый лабиринт")
+public class GenerateCommand implements Runnable {
+
+    @Option(names = "--width", description = "Ширина лабиринта", required = true)
+    private int width;
+
+    @Option(names = "--height", description = "Высота лабиринта", required = true)
+    private int height;
+
+    @Option(names = "--output", description = "Файл для сохранения лабиринта")
+    private File outputFile;
+
+    @Option(names = "--algorithm", description = "Алгоритм генерации (dfs или prim)", defaultValue = "dfs")
+    private String algorithm;
+
+    @Override
+    public void run() {
+        Generator generator;
+        if ("prim".equalsIgnoreCase(algorithm)) {
+            generator = new PrimGenerator();
+            System.out.println("Используется алгоритм Прима...");
+        } else if("dfs".equalsIgnoreCase(algorithm)) {
+            generator = new DFSGenerator();
+            System.out.println("Используется алгоритм DFS...");
+        } else{
+            System.err.println("Неизвестный алгоритм: " + algorithm + ". Использую DFS.");
+            generator = new DFSGenerator();
+        }
+
+        Maze maze = generator.generate(width, height);
+        MazeRenderer renderer = new MazeRenderer();
+
+        try {
+            if (outputFile != null) {
+                try (var fileWriter = new java.io.FileWriter(outputFile)) {
+                    renderer.render(maze, fileWriter);
+                    System.out.println("Лабиринт сохранен в файл: " + outputFile.getAbsolutePath());
+                }
+            } else {
+                var stringWriter = new java.io.StringWriter();
+                renderer.render(maze, stringWriter);
+                System.out.println(stringWriter.toString());
+            }
+        } catch (java.io.IOException e) {
+            System.err.println("Ошибка при записи в файл: " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+}
