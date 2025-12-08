@@ -36,8 +36,8 @@ public class PrimGenerator implements Generator {
             if (!neighbors.isEmpty()) {
                 Point neighbor = neighbors.get(ThreadLocalRandom.current().nextInt(neighbors.size()));
 
-                int wallX = (current.x() + neighbor.x()) / 2;
-                int wallY = (current.y() + neighbor.y()) / 2;
+                int wallX = (current.x() + neighbor.x()) >>> 1;
+                int wallY = (current.y() + neighbor.y()) >>> 1;
                 cells[wallY][wallX] = CellType.PATH;
 
                 cells[current.y()][current.x()] = CellType.PATH;
