@@ -70,10 +70,10 @@ public class SolveCommand implements Runnable {
             } else {
                 StringWriter writer = new StringWriter();
                 renderer.render(maze, writer, path);
-                System.out.println(writer.toString());
+                System.out.println(writer);
             }
 
-        } catch (Exception e) {
+        } catch (java.io.IOException | RuntimeException e) {
             System.err.println("Произошла ошибка: " + e.getMessage());
         }
     }
@@ -87,7 +87,7 @@ public class SolveCommand implements Runnable {
             int x = Integer.parseInt(parts[0].trim());
             int y = Integer.parseInt(parts[1].trim());
             return new Point(x, y);
-        } catch (Exception e) {
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException(
                     "Неверный формат координат '" + param + "'. Ожидается формат x,y (например: 1,1)");
         }
