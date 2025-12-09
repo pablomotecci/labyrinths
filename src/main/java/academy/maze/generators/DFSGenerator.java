@@ -13,7 +13,13 @@ public class DFSGenerator extends AbstractGenerator {
     @Override
     public Maze generate(int width, int height) {
         if (width < 3 || height < 3) {
-            throw new IllegalArgumentException("Ширина и высота лабиринта должны быть не менее 3");
+            CellType[][] cells = new CellType[height][width];
+            for (int i = 0; i < height; i++) {
+                for (int j = 0; j < width; j++) {
+                    cells[i][j] = CellType.PATH;
+                }
+            }
+            return new Maze(cells);
         }
         CellType[][] cells = createGrid(height, width);
 
