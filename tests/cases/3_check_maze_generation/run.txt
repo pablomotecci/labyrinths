@@ -1,1 +1,1 @@
-generate --width 1 --height 1 --output tests/tmp/3_check_maze_generation.txt
+java -cp project-1.0.jar academy.Application generate --width 1 --height 1 --output tests/tmp/3_check_maze_generation.txt
