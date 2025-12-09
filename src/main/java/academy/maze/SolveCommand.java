@@ -69,7 +69,7 @@ public class SolveCommand implements Runnable {
                 System.out.println(writer);
             }
 
-        } catch (java.io.IOException | RuntimeException e) {
+        } catch (IOException | RuntimeException e) {
             System.err.println(e.getMessage());
             // System.err.println("Произошла ошибка: " + e.getMessage());
         }

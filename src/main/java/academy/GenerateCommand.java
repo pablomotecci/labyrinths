@@ -53,7 +53,7 @@ public class GenerateCommand implements Runnable {
                 renderer.render(maze, stringWriter);
                 System.out.println(stringWriter);
             }
-        } catch (java.io.IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
