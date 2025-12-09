@@ -24,11 +24,9 @@ public class PrimGenerator extends AbstractGenerator {
             }
         } else {
             cells = createGrid(height, width);
-
             int startX = 2 * ThreadLocalRandom.current().nextInt((width - 1) / 2) + 1;
             int startY = 2 * ThreadLocalRandom.current().nextInt((height - 1) / 2) + 1;
             cells[startY][startX] = CellType.PATH;
-
             List<Point> frontier = new ArrayList<>();
             addFrontier(new Point(startX, startY), frontier, cells, width, height);
 
@@ -37,18 +35,14 @@ public class PrimGenerator extends AbstractGenerator {
                 List<Point> neighbors = getNeighbors(current, cells, width, height);
                 if (!neighbors.isEmpty()) {
                     Point neighbor = neighbors.get(ThreadLocalRandom.current().nextInt(neighbors.size()));
-
                     int wallX = (current.x() + neighbor.x()) >>> 1;
                     int wallY = (current.y() + neighbor.y()) >>> 1;
                     cells[wallY][wallX] = CellType.PATH;
-
                     cells[current.y()][current.x()] = CellType.PATH;
-
                     addFrontier(current, frontier, cells, width, height);
                 }
             }
         }
-
         return new Maze(cells);
     }
 

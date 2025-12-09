@@ -27,7 +27,6 @@ public class DFSGenerator extends AbstractGenerator {
         } else {
             cells = createGrid(height, width);
             Deque<Point> deque = new ArrayDeque<>();
-
             int startX = 2 * ThreadLocalRandom.current().nextInt((width - 1) / 2) + 1;
             int startY = 2 * ThreadLocalRandom.current().nextInt((height - 1) / 2) + 1;
             Point startPoint = new Point(startX, startY);
@@ -37,7 +36,6 @@ public class DFSGenerator extends AbstractGenerator {
             while (!deque.isEmpty()) {
                 Point current = deque.peek();
                 List<Point> neighbors = getUnvisitedNeighbors(current, cells, width, height);
-
                 if (!neighbors.isEmpty()) {
                     Point next = neighbors.get(ThreadLocalRandom.current().nextInt(neighbors.size()));
                     int wallX = (current.x() + next.x()) >>> 1;
