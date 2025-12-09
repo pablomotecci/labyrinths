@@ -9,7 +9,7 @@ import java.io.File;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "generate", description = "Генерирует новый лабиринт")
+@Command(name = "generate", description = "Generate new maze")
 public class GenerateCommand implements Runnable {
 
     @Option(names = "--width", description = "Ширина лабиринта", required = true)

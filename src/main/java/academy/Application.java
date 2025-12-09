@@ -6,7 +6,7 @@ import picocli.CommandLine.Command;
 
 @Command(
         name = "maze-app",
-        description = "Утилита для генерации и решения лабиринтов",
+        description = "Maze generator and solver CLI application.",
         mixinStandardHelpOptions = true,
         subcommands = {GenerateCommand.class, SolveCommand.class})
 public class Application implements Runnable {

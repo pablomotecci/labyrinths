@@ -10,7 +10,7 @@ import java.io.StringWriter;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "solve", description = "Решает лабиринт из файла, используя алгоритм Дейкстры или A*")
+@Command(name = "solve", description = "Solve a maze from a file using Dijkstra's algorithm or A*")
 public class SolveCommand implements Runnable {
 
     @Option(names = "--file", description = "Путь к файлу с лабиринтом", required = true)
@@ -89,7 +89,7 @@ public class SolveCommand implements Runnable {
             return new Point(x, y);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(
-                    "Неверный формат координат '" + param + "'. Ожидается формат x,y (например: 1,1)");
+                    "Invalid point format '" + param + "'. Expected format x,y (for example: 1,1)");
         }
     }
 }
