@@ -44,11 +44,8 @@ public class SolveCommand implements Runnable {
             if ("astar".equalsIgnoreCase(algorithm)) {
                 solver = new AStarSolver();
                 // System.out.println("Алгоритм: A* (A-Star)");
-            } else if ("dijkstra".equalsIgnoreCase(algorithm)) {
-                solver = new DijkstraSolver();
-                // System.out.println("Алгоритм: Дейкстра");
             } else {
-                // System.err.println("Неизвестный алгоритм. Используется Дейкстра по умолчанию.");
+                // System.out.println("Алгоритм: Дейкстра");
                 solver = new DijkstraSolver();
             }
 

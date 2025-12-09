@@ -30,11 +30,8 @@ public class GenerateCommand implements Runnable {
         if ("prim".equalsIgnoreCase(algorithm)) {
             generator = new PrimGenerator();
             // System.out.println("Используется алгоритм Прима...");
-        } else if ("dfs".equalsIgnoreCase(algorithm)) {
-            generator = new DFSGenerator();
-            // System.out.println("Используется алгоритм DFS...");
         } else {
-            // System.err.println("Неизвестный алгоритм: " + algorithm + ". Использую DFS.");
+            // System.err.println("Используется алгоритм DFS...");
             generator = new DFSGenerator();
         }
 
