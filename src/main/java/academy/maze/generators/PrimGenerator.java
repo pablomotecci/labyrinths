@@ -4,25 +4,12 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class PrimGenerator extends AbstractGenerator {
     @Override
-    public Maze generate(int width, int height) {
-        if (width < 1 || height < 1) {
-            throw new IllegalArgumentException("Width and height must be at least 1");
-        }
-
-        if (width < 3 || height < 3) {
-            CellType[][] cells = new CellType[height][width];
-            for (int i = 0; i < height; i++) {
-                Arrays.fill(cells[i], CellType.PATH);
-            }
-            return new Maze(cells);
-        }
-
+    protected Maze generateMaze(int width, int height) {
         CellType[][] cells = createGrid(height, width);
         int startX = 2 * ThreadLocalRandom.current().nextInt((width - 1) / 2) + 1;
         int startY = 2 * ThreadLocalRandom.current().nextInt((height - 1) / 2) + 1;
