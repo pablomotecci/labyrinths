@@ -1,1 +1,1 @@
-mkdir -p tests/tmp/
+mkdir -p tests/tmp && chmod 777 tests/tmp
