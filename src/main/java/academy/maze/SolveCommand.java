@@ -51,12 +51,6 @@ public class SolveCommand implements Runnable {
 
             Path path = solver.solve(maze, start, end);
 
-            if (path.points().length == 0) {
-                // System.out.println("Маршрут не найден!");
-            } else {
-                // System.out.println("Маршрут найден! Длина пути: " + path.points().length);
-            }
-
             MazeRenderer renderer = new MazeRenderer();
 
             if (outputFile != null) {
