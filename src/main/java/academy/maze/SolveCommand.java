@@ -6,6 +6,7 @@ import academy.maze.dto.Point;
 import academy.maze.solvers.AStarSolver;
 import academy.maze.solvers.DijkstraSolver;
 import java.io.File;
+import java.io.IOException;
 import java.io.StringWriter;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -54,6 +55,10 @@ public class SolveCommand implements Runnable {
             MazeRenderer renderer = new MazeRenderer();
 
             if (outputFile != null) {
+                File parentDir = outputFile.getParentFile();
+                if (parentDir != null && !parentDir.exists() && !parentDir.mkdirs()) {
+                    throw new IOException("Could not create directory: " + parentDir);
+                }
                 try (var writer = java.nio.file.Files.newBufferedWriter(outputFile.toPath())) {
                     renderer.render(maze, writer, path);
                     // System.out.println("Результат сохранен в файл: " + outputFile.getAbsolutePath());

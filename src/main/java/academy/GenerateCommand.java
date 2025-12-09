@@ -6,6 +6,7 @@ import academy.maze.dto.Maze;
 import academy.maze.generators.DFSGenerator;
 import academy.maze.generators.PrimGenerator;
 import java.io.File;
+import java.io.IOException;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
@@ -39,6 +40,10 @@ public class GenerateCommand implements Runnable {
         MazeRenderer renderer = new MazeRenderer();
         try {
             if (outputFile != null) {
+                File parentDir = outputFile.getParentFile();
+                if (parentDir != null && !parentDir.exists() && !parentDir.mkdirs()) {
+                    throw new IOException("Не удалось создать директорию: " + parentDir);
+                }
                 try (var fileWriter = java.nio.file.Files.newBufferedWriter(outputFile.toPath())) {
                     renderer.render(maze, fileWriter);
                     // System.out.println("Лабиринт сохранен в файл: " + outputFile.getAbsolutePath());
