@@ -37,7 +37,6 @@ public class GenerateCommand implements Runnable {
 
         Maze maze = generator.generate(width, height);
         MazeRenderer renderer = new MazeRenderer();
-
         try {
             if (outputFile != null) {
                 try (var fileWriter = java.nio.file.Files.newBufferedWriter(outputFile.toPath())) {
@@ -50,7 +49,6 @@ public class GenerateCommand implements Runnable {
                 System.out.println(stringWriter);
             }
         } catch (java.io.IOException e) {
-            // System.err.println("Ошибка при записи в файл: " + e.getMessage());
             throw new RuntimeException(e);
         }
     }
