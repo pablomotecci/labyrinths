@@ -9,19 +9,19 @@ import java.io.File;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "generate", description = "Generate new maze")
+@Command(name = "generate", description = "Generate a maze with specified algorithm and dimensions.")
 public class GenerateCommand implements Runnable {
 
-    @Option(names = "--width", description = "Ширина лабиринта", required = true)
+    @Option(names = "--width", description = "Maze width", required = true)
     private int width;
 
-    @Option(names = "--height", description = "Высота лабиринта", required = true)
+    @Option(names = "--height", description = "Maze height", required = true)
     private int height;
 
-    @Option(names = "--output", description = "Файл для сохранения лабиринта")
+    @Option(names = "--output", description = "File for saving the maze")
     private File outputFile;
 
-    @Option(names = "--algorithm", description = "Алгоритм генерации (dfs или prim)", defaultValue = "dfs")
+    @Option(names = "--algorithm", description = "Generation algorithm (DFS or Prim)", defaultValue = "dfs")
     private String algorithm;
 
     @Override
@@ -29,12 +29,12 @@ public class GenerateCommand implements Runnable {
         Generator generator;
         if ("prim".equalsIgnoreCase(algorithm)) {
             generator = new PrimGenerator();
-            System.out.println("Используется алгоритм Прима...");
+            // System.out.println("Используется алгоритм Прима...");
         } else if ("dfs".equalsIgnoreCase(algorithm)) {
             generator = new DFSGenerator();
-            System.out.println("Используется алгоритм DFS...");
+            // System.out.println("Используется алгоритм DFS...");
         } else {
-            System.err.println("Неизвестный алгоритм: " + algorithm + ". Использую DFS.");
+            // System.err.println("Неизвестный алгоритм: " + algorithm + ". Использую DFS.");
             generator = new DFSGenerator();
         }
 
@@ -45,15 +45,15 @@ public class GenerateCommand implements Runnable {
             if (outputFile != null) {
                 try (var fileWriter = java.nio.file.Files.newBufferedWriter(outputFile.toPath())) {
                     renderer.render(maze, fileWriter);
-                    System.out.println("Лабиринт сохранен в файл: " + outputFile.getAbsolutePath());
+                    // System.out.println("Лабиринт сохранен в файл: " + outputFile.getAbsolutePath());
                 }
             } else {
                 var stringWriter = new java.io.StringWriter();
                 renderer.render(maze, stringWriter);
-                System.out.println(stringWriter.toString());
+                System.out.println(stringWriter);
             }
         } catch (java.io.IOException e) {
-            System.err.println("Ошибка при записи в файл: " + e.getMessage());
+            // System.err.println("Ошибка при записи в файл: " + e.getMessage());
             throw new RuntimeException(e);
         }
     }
