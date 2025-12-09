@@ -11,16 +11,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class DFSGenerator extends AbstractGenerator {
     @Override
-    public Maze generate(int width, int height) {
-        if (width < 3 || height < 3) {
-            CellType[][] cells = new CellType[height][width];
-            for (int i = 0; i < height; i++) {
-                for (int j = 0; j < width; j++) {
-                    cells[i][j] = CellType.PATH;
-                }
-            }
-            return new Maze(cells);
-        }
+    protected Maze generateMaze(int width, int height) {
         CellType[][] cells = createGrid(height, width);
 
         int startX = 2 * ThreadLocalRandom.current().nextInt((width - 1) / 2) + 1;
