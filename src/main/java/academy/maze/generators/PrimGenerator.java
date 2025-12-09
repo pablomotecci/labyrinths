@@ -1,6 +1,5 @@
 package academy.maze.generators;
 
-import academy.maze.Generator;
 import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
@@ -8,19 +7,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class PrimGenerator implements Generator {
+public class PrimGenerator extends AbstractGenerator {
     @Override
     public Maze generate(int width, int height) {
         if (width < 3 || height < 3) {
             throw new IllegalArgumentException("Ширина и высота должны быть не менее 3");
         }
 
-        CellType[][] cells = new CellType[height][width];
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                cells[i][j] = CellType.WALL;
-            }
-        }
+        CellType[][] cells = createGrid(height, width);
 
         int startX = 2 * ThreadLocalRandom.current().nextInt((width - 1) / 2) + 1;
         int startY = 2 * ThreadLocalRandom.current().nextInt((height - 1) / 2) + 1;

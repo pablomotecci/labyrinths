@@ -1,13 +1,11 @@
 package academy.maze.solvers;
 
-import academy.maze.Solver;
-import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
 import java.util.*;
 
-public class AStarSolver implements Solver {
+public class AStarSolver extends AbstractSolver {
 
     @Override
     public Path solve(Maze maze, Point start, Point end) {
@@ -51,35 +49,4 @@ public class AStarSolver implements Solver {
     }
 
     private record Node(Point point, int fScore) {}
-
-    private Path reconstructPath(Map<Point, Point> cameFrom, Point current) {
-        List<Point> path = new ArrayList<>();
-        while (current != null) {
-            path.add(current);
-            current = cameFrom.get(current);
-        }
-        Collections.reverse(path);
-        return new Path(path.toArray(new Point[0]));
-    }
-
-    private List<Point> getNeighbors(Maze maze, Point p) {
-        List<Point> neighbors = new ArrayList<>();
-        int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
-        for (int[] d : directions) {
-            Point next = new Point(p.x() + d[0], p.y() + d[1]);
-            if (isValid(maze, next)) {
-                neighbors.add(next);
-            }
-        }
-        return neighbors;
-    }
-
-    private boolean isValid(Maze maze, Point p) {
-        CellType[][] grid = maze.cells();
-        return p.y() >= 0
-                && p.y() < grid.length
-                && p.x() >= 0
-                && p.x() < grid[0].length
-                && grid[p.y()][p.x()] != CellType.WALL;
-    }
 }
