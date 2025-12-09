@@ -21,7 +21,7 @@ public class Application implements Runnable {
 
     public static void main(String[] args) {
         CommandLine cmd = new CommandLine(new Application());
-        cmd.setErr(new java.io.PrintWriter(java.io.Writer.nullWriter()));
+        // cmd.setErr(new java.io.PrintWriter(java.io.Writer.nullWriter()));
 
         int exitCode = cmd.execute(args);
         System.exit(exitCode);
