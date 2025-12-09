@@ -30,9 +30,7 @@ public class GenerateCommand implements Runnable {
         Generator generator;
         if ("prim".equalsIgnoreCase(algorithm)) {
             generator = new PrimGenerator();
-            // System.out.println("Используется алгоритм Прима...");
         } else {
-            // System.err.println("Используется алгоритм DFS...");
             generator = new DFSGenerator();
         }
 
@@ -46,7 +44,6 @@ public class GenerateCommand implements Runnable {
                 }
                 try (var fileWriter = java.nio.file.Files.newBufferedWriter(outputFile.toPath())) {
                     renderer.render(maze, fileWriter);
-                    // System.out.println("Лабиринт сохранен в файл: " + outputFile.getAbsolutePath());
                 }
             } else {
                 var stringWriter = new java.io.StringWriter();
