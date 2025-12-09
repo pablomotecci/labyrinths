@@ -10,7 +10,7 @@ import java.io.StringWriter;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "solve", description = "Solve a maze from a file using Dijkstra's algorithm or A*")
+@Command(name = "solve", description = "Solve a maze with specified algorithm and points.")
 public class SolveCommand implements Runnable {
 
     @Option(names = "--file", description = "Path to the file with the maze", required = true)
