@@ -1,1 +1,1 @@
-docker run --rm -v "$(pwd)/tests/tmp:/app/tests/tmp" app generate --width 1 --height 1 --output tests/tmp/3_check_maze_generation.txt
+docker run --rm -v "$(pwd)/tests/tmp:/app/tests/tmp" app generate --width 3 --height 3 --output tests/tmp/3_check_maze_generation.txt
